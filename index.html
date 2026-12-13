@@ -1,285 +1,737 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Insight Mobile Tech</title>
+  <meta name="description" content="Insight Mobile Tech: estúdio brasileiro que cria apps mobile e jogos para Android.">
+  <meta property="og:title" content="Insight Mobile Tech">
+  <meta property="og:description" content="Apps e jogos mobile feitos no Brasil.">
+  <meta property="og:image" content="logo-insight.png">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="icon" href="logo-insight.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-2: #12121c;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #a1a1b5;
+      --orange: #ff8a1f;
+      --amber: #ffb627;
+      --grad: linear-gradient(135deg, #ffb627 0%, #ff8a1f 45%, #ff5e3a 100%);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: #0f172a;
-      color: #fff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    header {
-      padding: 40px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+    h1, h2, h3, .display { font-family: 'Sora', 'Inter', sans-serif; letter-spacing: -0.02em; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .logo {
-      width: 120px;
-      border-radius: 50%;
-      margin-bottom: 20px;
+    /* ---------- Fundo ---------- */
+    .bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; }
+    .blob.b1 { width: 560px; height: 560px; background: #ff8a1f; top: -180px; right: -120px; animation: drift 18s ease-in-out infinite alternate; }
+    .blob.b2 { width: 480px; height: 480px; background: #6d3cff; top: 40%; left: -200px; opacity: 0.22; animation: drift 22s ease-in-out infinite alternate-reverse; }
+    .blob.b3 { width: 380px; height: 380px; background: #ff3d6e; bottom: -160px; right: 10%; opacity: 0.18; animation: drift 20s ease-in-out infinite alternate; }
+    .grid-fx {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
     }
+    @keyframes drift { to { transform: translate(60px, 80px) scale(1.1); } }
 
-    h1 {
-      font-size: 36px;
-      margin: 10px 0;
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 11, 18, 0.6);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
     }
-
-    p {
-      color: #cbd5f5;
-      font-size: 16px;
-    }
+    nav.scrolled { border-bottom-color: var(--card-border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 700; font-size: 18px; }
+    .brand img { width: 34px; height: 34px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: 15px; color: var(--muted); }
+    .nav-links a:not(.btn) { transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--text); }
 
     .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 20px;
-      background: #22c55e;
-      color: #000;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 15px; border: none; cursor: pointer;
+      font-family: inherit;
+      transition: transform .2s, box-shadow .2s, background .2s;
     }
+    .btn-primary { background: var(--grad); color: #1a0d00; box-shadow: 0 8px 30px -8px rgba(255, 138, 31, .6); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -8px rgba(255, 138, 31, .75); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--card-border); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    .btn-sm { padding: 10px 18px; font-size: 14px; }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    section {
-      padding: 60px 20px;
-      text-align: center;
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 100px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px 7px 8px; border-radius: 999px;
+      background: rgba(255, 138, 31, 0.1); border: 1px solid rgba(255, 138, 31, 0.25);
+      color: var(--amber); font-size: 13px; font-weight: 600;
     }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255,138,31,.2); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,138,31,0); } }
+    .hero h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; margin: 22px 0 20px; }
+    .hero p.lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 0 0 34px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
 
-    .features {
-      display: grid;
-      gap: 20px;
-      max-width: 800px;
-      margin: auto;
+    .stats { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; }
+    .stat strong { display: block; font-family: 'Sora'; font-size: 34px; font-weight: 800; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    /* Mockup do celular */
+    .hero-visual { position: relative; height: 560px; display: flex; justify-content: center; align-items: center; }
+    .phone {
+      position: relative; width: 260px; height: 530px; border-radius: 44px;
+      background: #1b1b26; padding: 12px;
+      box-shadow: 0 0 0 2px #2a2a3a, 0 40px 80px -20px rgba(0,0,0,.8), 0 0 120px -20px rgba(255,138,31,.45);
+      transform: rotate(-4deg);
+      animation: float 6s ease-in-out infinite;
     }
+    .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; background: #000; border-radius: 20px; z-index: 2; }
+    .phone .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #000; }
+    .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    @keyframes float { 50% { transform: rotate(-4deg) translateY(-14px); } }
 
-    .feature {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 16px;
+    .phone .screen { position: relative; }
+    .phone .screen img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 3.5s ease; }
+    .phone .screen img.active { opacity: 1; transform: scale(1); }
+    .dots { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .dots button { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255,255,255,.25); cursor: pointer; transition: width .3s, background .3s; }
+    .dots button.active { width: 24px; background: var(--orange); }
+
+    /* ---------- Faixa ---------- */
+    .marquee { border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); overflow: hidden; padding: 22px 0; background: rgba(255,255,255,0.015); }
+    .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 32s linear infinite; }
+    .marquee-track span { font-family: 'Sora'; font-weight: 600; font-size: 20px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 48px; }
+    .marquee-track span::after { content: "✦"; color: var(--orange); font-size: 14px; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Seções ---------- */
+    section { padding: 110px 0; }
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .eyebrow { color: var(--orange); font-weight: 600; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(32px, 4.2vw, 48px); margin: 12px 0 16px; font-weight: 700; }
+    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform .3s, border-color .3s;
     }
-
-    .screens {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px;
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255,138,31,.12), transparent 40%);
     }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,138,31,.3); }
+    .card:hover::before { opacity: 1; }
 
-    .screens img {
-      height: 500px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    /* O que fazemos */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service { padding: 34px 30px; }
+    .service .ico {
+      width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+      background: rgba(255,138,31,.12); color: var(--amber); margin-bottom: 22px;
     }
+    .service .ico svg { width: 26px; height: 26px; }
+    .service h3 { font-size: 22px; margin: 0 0 10px; }
+    .service p { color: var(--muted); margin: 0; }
 
-    footer {
-      padding: 30px;
-      text-align: center;
-      color: #94a3b8;
+    /* Apps no ar */
+    .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .app-card { padding: 34px; display: flex; flex-direction: column; }
+    .app-card .glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(80px); opacity: .25; top: -120px; right: -80px; pointer-events: none; }
+    .app-top { display: flex; gap: 20px; align-items: center; margin-bottom: 22px; }
+    .app-top img { width: 88px; height: 88px; border-radius: 24px; object-fit: cover; box-shadow: 0 16px 30px -10px rgba(0,0,0,.6); }
+    .app-top h3 { font-size: 26px; margin: 0 0 6px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--muted); }
+    .tag.live { background: rgba(34,197,94,.12); color: #4ade80; }
+    .app-card p { color: var(--muted); font-size: 16px; margin: 0 0 28px; flex: 1; }
+    .app-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Em breve */
+    .soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .soon-card { padding: 26px; }
+    .soon-card .mono {
+      width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+      font-family: 'Sora'; font-weight: 800; font-size: 20px; color: #fff; margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
     }
+    .soon-card .mono { overflow: hidden; }
+    .soon-card .mono img { width: 100%; height: 100%; object-fit: cover; }
+    .soon-card h3 { font-size: 19px; margin: 0 0 8px; }
+    .soon-card p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+    .soon-card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag.soon-tag { background: rgba(255,138,31,.12); color: var(--amber); }
 
-    #contact form {
-    max-width: 600px;
-    margin: 20px auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  #contact input,
-  #contact textarea {
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: inherit;
-  }
-  
-  #contact textarea {
-    resize: vertical;
-  }
-  
-  #contact button {
-    cursor: pointer;
-  }
+    .soon-cta {
+      grid-column: span 1; padding: 26px; display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(135deg, rgba(255,182,39,.14), rgba(255,94,58,.08));
+      border-color: rgba(255,138,31,.3);
+    }
+    .soon-cta h3 { font-size: 20px; margin: 0 0 8px; }
+    .soon-cta p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
 
-  .about {
-    background: #111827;
-    border-top: 1px solid #1f2937;
-  }
-  
-  .about-container {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: left;
-  }
-  
-  .about h2 {
-    text-align: center;
-    margin-bottom: 30px;
-  }
-  
-  .about p {
-    line-height: 1.8;
-    margin-bottom: 18px;
-  }
-  
-  .company-info {
-    margin-top: 35px;
-    background: #1e293b;
-    padding: 25px;
-    border-radius: 16px;
-  }
-  
-  .company-info h3 {
-    margin-top: 0;
-    color: #fff;
-  }
-  
-  .company-info ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  
-  .company-info li {
-    padding: 8px 0;
-    color: #cbd5f5;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  
-  .company-info li:last-child {
-    border-bottom: none;
-  }
-  
-  .company-info strong {
-    color: #fff;
-  }
-    
+    /* Sobre */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: start; }
+    .about-text p { color: var(--muted); font-size: 18px; margin: 0 0 20px; }
+    .about-text strong { color: var(--text); }
+    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 34px; }
+    .value { padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-border); }
+    .value strong { display: block; font-family: 'Sora'; font-size: 16px; margin-bottom: 4px; }
+    .value span { color: var(--muted); font-size: 14px; }
+
+    .company { padding: 30px; }
+    .company h3 { font-size: 18px; margin: 0 0 18px; }
+    .company dl { margin: 0; }
+    .company .row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--card-border); font-size: 15px; }
+    .company .row:last-child { border-bottom: none; }
+    .company dt { color: var(--muted); }
+    .company dd { margin: 0; text-align: right; font-weight: 500; word-break: break-word; }
+
+    /* Contato */
+    .contact-box { padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .contact-box h2 { font-size: clamp(30px, 4vw, 44px); margin: 12px 0 16px; }
+    .contact-box p { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+    .mail-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--amber); font-size: 17px; }
+    .mail-link:hover { text-decoration: underline; }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    form input, form textarea {
+      width: 100%; padding: 16px 18px; border-radius: 14px; font-size: 16px; font-family: inherit;
+      background: rgba(0,0,0,.35); color: var(--text); border: 1px solid var(--card-border);
+      transition: border-color .2s, box-shadow .2s; resize: vertical;
+    }
+    form input::placeholder, form textarea::placeholder { color: #6b6b80; }
+    form input:focus, form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255,138,31,.15); }
+    form .btn { align-self: flex-start; }
+
+    /* Rodapé */
+    footer { border-top: 1px solid var(--card-border); padding: 56px 0 40px; color: var(--muted); font-size: 14px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .foot-grid h4 { color: var(--text); font-family: 'Sora'; font-size: 15px; margin: 0 0 14px; }
+    .foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .foot-grid a:hover { color: var(--text); }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; border-top: 1px solid var(--card-border); }
+
+    /* Animação de entrada */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 1000px) {
+      .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; }
+      .hero-visual { height: 500px; }
+      .soon, .apps { grid-template-columns: repeat(2, 1fr); }
+      .services { grid-template-columns: 1fr; }
+      .contact-box { padding: 36px; gap: 36px; }
+    }
+    @media (max-width: 720px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 48px 0 70px; }
+      .apps, .soon { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr; }
+      section { padding: 80px 0; }
+      .stats { gap: 28px; }
+      .orbit-icon.i1, .orbit-icon.i3 { left: 0; }
+      .contact-box { padding: 26px; }
+      .app-card { padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
-
-  <script>
-  function sendEmail(event) {
-    event.preventDefault();
-  
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
-  
-    const mailto =
-      `mailto:contato@insightmobile.com.br` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(message)}`;
-  
-    window.location.href = mailto;
-  }
-  </script>
-
 </head>
 
 <body>
 
-<header>
-  <img src="logo-insight.png" class="logo">
-  <h1>Insight Mobile Tech</h1>
-  <p>Transformando ideias em soluções</p>
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid-fx"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<!-- Navegação -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <img src="logo-insight.png" alt="">
+      Insight
+    </a>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="#em-breve">Em breve</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="btn btn-ghost btn-sm">Fale com a gente</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Novos lançamentos chegando</span>
+      <h1>Diversão e utilidade <span class="grad-text">na palma da sua mão.</span></h1>
+      <p class="lead">
+        Somos a Insight Mobile Tech, um estúdio brasileiro que cria apps úteis e jogos viciantes
+        para o seu celular. Ideias simples, execução caprichada.
+      </p>
+      <div class="hero-cta">
+        <a href="#apps" class="btn btn-primary">
+          Conheça nossos apps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#em-breve" class="btn btn-ghost">O que vem por aí</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong class="grad-text">7</strong><span>apps e jogos no ar</span></div>
+        <div class="stat"><strong class="grad-text">3</strong><span>lançamentos a caminho</span></div>
+        <div class="stat"><strong class="grad-text">100%</strong><span>feito no Brasil</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="phone">
+        <div class="screen" id="screens">
+          <img src="img/telas/tela-1.png" alt="Tela do jogo Ghost Rush" class="active">
+          <img src="img/telas/tela-2.png" alt="Tela do jogo ReflexRush" loading="lazy">
+          <img src="img/telas/tela-3.png" alt="Tela do jogo ReflexRush" loading="lazy">
+          <img src="img/telas/tela-4.png" alt="Tela do jogo ReflexRush" loading="lazy">
+          <img src="img/telas/tela-5.png" alt="Tela do jogo ReflexRush no modo 2 jogadores" loading="lazy">
+          <img src="img/telas/tela-6.png" alt="Tela do jogo Boolevator" loading="lazy">
+          <img src="img/telas/tela-7.png" alt="Tela do jogo Drop &amp; Up" loading="lazy">
+          <img src="img/telas/tela-8.png" alt="Tela do jogo Line Up!" loading="lazy">
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
 </header>
 
-<section>
-  <h2>Conheça os apps Insight</h2>
-
-  <div class="features">
-    <div class="feature">
-      
-      <img src="logo-copago.png" class="logo">
-      <h3>Copa Go!</h3>
-      <p>O app ideal para quem quer completar o álbum da Copa do Mundo 2026</p>
-
-       <a href="https://play.google.com/store/apps/details?id=com.insigth.copago" class="btn">Baixar na Play Store</a>
-    </div>
-    
-    <div class="feature">
-      
-      <img src="logo-futhub.png" class="logo">
-      <h3>Fut Hub</h3>
-      <p>Tabela completa da Copa do Mundo 2026 na palma da sua mão. Dê o seu palpite, acerte os resultados e suba no rank global.</p>
-
-      <a href="https://play.google.com/store/apps/details?id=com.insight.futhub" class="btn">Baixar na Play Store</a>
-    </div>
-        
-    <h2>Tudo isso com qualidade, design moderno e uma experiência intuitiva em cada detalhe.</h2>
+<!-- Faixa de categorias -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Jogos arcade</span><span>Apps de futebol</span><span>Puzzles</span><span>Finanças pessoais</span><span>Ferramentas do dia a dia</span><span>Desafios de reflexo</span>
+    <span>Jogos arcade</span><span>Apps de futebol</span><span>Puzzles</span><span>Finanças pessoais</span><span>Ferramentas do dia a dia</span><span>Desafios de reflexo</span>
+  </div>
 </div>
-</section>
 
-<section id="contact">
-  <h2>Fale com a gente</h2>
-  <p>Seu feedback é muito importante para melhorarmos os apps.</p>
-  <p>contato@insightmobile.com.br</p>
-
-  <form onsubmit="sendEmail(event)">
-    <input
-      type="text"
-      id="subject"
-      placeholder="Assunto"
-      required
-    />
-
-    <textarea
-      id="message"
-      placeholder="Digite sua mensagem"
-      rows="6"
-      required
-    ></textarea>
-
-    <button type="submit" class="btn">Enviar</button>
-  </form>
-</section>
-
-<section class="about">
-  <div class="about-container">
-
-    <h2>Sobre nós</h2>
-
-    <p>
-      A <strong>Insight Mobile Tech</strong> é uma empresa brasileira especializada
-      no desenvolvimento de aplicativos para dispositivos móveis, criando soluções
-      intuitivas, modernas e focadas na melhor experiência do usuário.
-    </p>
-
-    <p>
-      Nosso objetivo é transformar ideias em produtos digitais de alta qualidade,
-      oferecendo aplicativos úteis, rápidos e confiáveis para milhares de usuários.
-      Trabalhamos continuamente para lançar novos recursos, corrigir melhorias e
-      entregar uma experiência cada vez melhor.
-    </p>
-
-    <div class="company-info">
-      <h3>Dados da empresa</h3>
-
-      <ul>
-        <li><strong>Empresa:</strong> Insight Mobile Tech</li>
-        <li><strong>CNPJ:</strong> 42.009.093/0001-65</li>
-        <li><strong>E-mail:</strong> contato@insightmobile.com.br</li>
-        <li><strong>Site:</strong> www.insightmobile.com.br</li>
-        <li><strong>País:</strong> Brasil</li>
-      </ul>
+<!-- O que fazemos -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Da ideia ao app na sua mão.</h2>
+      <p>Criamos produtos digitais do zero: design, desenvolvimento e lançamento na loja.</p>
     </div>
-
+    <div class="services">
+      <div class="card service reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>Apps mobile</h3>
+        <p>Aplicativos rápidos e intuitivos que resolvem problemas reais, do futebol às finanças.</p>
+      </div>
+      <div class="card service reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.7 6.6A3 3 0 0 0 5 18.5c1 0 1.9-.5 2.4-1.3L9 15h6l1.6 2.2c.5.8 1.4 1.3 2.4 1.3a3 3 0 0 0 3-3.3l-.7-6.6a4 4 0 0 0-4-3.6Z"/></svg></div>
+        <h3>Jogos</h3>
+        <p>Arcade, reflexo, puzzle: partidas curtas e divertidas que fazem você querer só mais uma.</p>
+      </div>
+      <div class="card service reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg></div>
+        <h3>E muito mais</h3>
+        <p>Ferramentas, utilitários e experiências digitais com o mesmo cuidado em cada detalhe.</p>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- Apps no ar -->
+<section id="apps">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Disponíveis agora</span>
+      <h2>Baixe e experimente.</h2>
+      <p>Jogos para passar o tempo, todos grátis na Google Play.</p>
+    </div>
+
+    <div class="apps">
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#7b5cff"></div>
+        <div class="app-top">
+          <img src="img/icones/ghostrush.png" alt="Ícone do Ghost Rush">
+          <div>
+            <h3>Ghost Rush</h3>
+            <span class="tag">Jogo</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>Lógica pura: abra todas as casas seguras sem acordar nenhum fantasma. Tem desafio diário, modo contra o relógio e o modo Neblina, que testa sua memória.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.ghostrush" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#ff4d6d"></div>
+        <div class="app-top">
+          <img src="img/icones/reflexrush.png" alt="Ícone do ReflexRush">
+          <div>
+            <h3>ReflexRush</h3>
+            <span class="tag">Jogo</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>Vários minijogos de reflexo: toque nos alvos certos, deslize na direção da seta, acerte o tempo dos anéis e desafie um amigo no modo 2 jogadores.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.reflexrush" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#e5ff00"></div>
+        <div class="app-top">
+          <img src="img/icones/oraculofc.png" alt="Ícone do Oráculo FC">
+          <div>
+            <h3>Oráculo FC</h3>
+            <span class="tag">App</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>Seu oráculo do futebol: dê seus palpites e dispute com a galera para ver quem entende mais de bola.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.oraculofc" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#6d3cff"></div>
+        <div class="app-top">
+          <img src="logo-copago.png" alt="Ícone do Copa Go!">
+          <div>
+            <h3>Copa Go!</h3>
+            <span class="tag">App</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>O app ideal para completar o álbum da Copa do Mundo 2026. Controle figurinhas repetidas e faltantes, troque com amigos por QR Code e acompanhe o progresso em tempo real.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insigth.copago" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#ffc61a"></div>
+        <div class="app-top">
+          <img src="logo-futhub.png" alt="Ícone do Fut Hub">
+          <div>
+            <h3>Fut Hub</h3>
+            <span class="tag">App</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>A tabela completa da Copa do Mundo 2026 na palma da sua mão. Dê seus palpites, acerte os resultados e suba no ranking global.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.futhub" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#60a5fa"></div>
+        <div class="app-top">
+          <img src="img/icones/medidafacil.png" alt="Ícone do Medida Fácil">
+          <div>
+            <h3>Medida Fácil</h3>
+            <span class="tag">App</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>Medidas e conversões rápidas, sempre no seu bolso.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.medidafacil" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+
+      <article class="card app-card reveal">
+        <div class="glow" style="background:#34d399"></div>
+        <div class="app-top">
+          <img src="img/icones/economiafacil.png" alt="Ícone do Economia Fácil">
+          <div>
+            <h3>Economia Fácil</h3>
+            <span class="tag">App</span> <span class="tag live">● Na Play Store</span>
+          </div>
+        </div>
+        <p>Organize seus gastos e cuide melhor do seu dinheiro.</p>
+        <div class="app-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.insight.economiafacil" class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7Zm3.7-3.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.6-2.6 2.6-2.5ZM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>
+            Baixar na Play Store
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Em breve -->
+<section id="em-breve">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Em breve</span>
+      <h2>Tem muita coisa saindo do forno.</h2>
+      <p>Jogos e apps em reta final de desenvolvimento. Fique de olho!</p>
+    </div>
+
+    <div class="soon">
+      <article class="card soon-card reveal">
+        <div class="mono"><img src="img/icones/lineup.png" alt="Ícone do Line Up!"></div>
+        <h3>Line Up!</h3>
+        <p>Monte as sequências usando a lógica e vá o mais longe que puder antes de ficar sem jogadas.</p>
+        <div class="tags"><span class="tag">Jogo</span><span class="tag soon-tag">Em breve</span></div>
+      </article>
+
+      <article class="card soon-card reveal">
+        <div class="mono"><img src="img/icones/boolevator.png" alt="Ícone do Boolevator"></div>
+        <h3>Boolevator</h3>
+        <p>Guie o fantasma cada vez mais alto sem encostar nas barras.</p>
+        <div class="tags"><span class="tag">Jogo</span><span class="tag soon-tag">Em breve</span></div>
+      </article>
+
+      <article class="card soon-card reveal">
+        <div class="mono"><img src="img/icones/dropandup.png" alt="Ícone do Drop &amp; Up"></div>
+        <h3>Drop &amp; Up</h3>
+        <p>Solte os andares no tempo certo e construa a torre mais alta da cidade.</p>
+        <div class="tags"><span class="tag">Jogo</span><span class="tag soon-tag">Em breve</span></div>
+      </article>
+
+      <article class="card soon-cta reveal">
+        <h3>Quer saber primeiro?</h3>
+        <p>Mande uma mensagem e avisamos quando cada lançamento chegar.</p>
+        <a href="#contato" class="btn btn-primary btn-sm">Me avise</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">Sobre nós</span>
+      <h2 class="display" style="font-size:clamp(32px,4.2vw,48px);margin:12px 0 24px;">Um estúdio pequeno com ideias grandes.</h2>
+      <p>
+        A <strong>Insight Mobile Tech</strong> é uma empresa brasileira especializada no desenvolvimento
+        de aplicativos e jogos para dispositivos móveis, criando soluções intuitivas, modernas e
+        focadas na melhor experiência do usuário.
+      </p>
+      <p>
+        Nosso objetivo é transformar ideias em produtos digitais de alta qualidade: apps úteis,
+        rápidos e confiáveis. Trabalhamos continuamente para lançar novidades e entregar uma
+        experiência cada vez melhor.
+      </p>
+      <div class="values">
+        <div class="value"><strong>Design primeiro</strong><span>Interfaces limpas e agradáveis.</span></div>
+        <div class="value"><strong>Performance</strong><span>Leve e rápido em qualquer aparelho.</span></div>
+        <div class="value"><strong>Privacidade</strong><span>Transparência sobre os seus dados.</span></div>
+        <div class="value"><strong>Evolução contínua</strong><span>Sempre ouvindo quem usa.</span></div>
+      </div>
+    </div>
+
+    <aside class="card company reveal">
+      <h3>Dados da empresa</h3>
+      <dl>
+        <div class="row"><dt>Empresa</dt><dd>Insight Mobile Tech</dd></div>
+        <div class="row"><dt>CNPJ</dt><dd>42.009.093/0001-65</dd></div>
+        <div class="row"><dt>E-mail</dt><dd>contato@insightmobile.com.br</dd></div>
+        <div class="row"><dt>Site</dt><dd>www.insightmobile.com.br</dd></div>
+        <div class="row"><dt>País</dt><dd>Brasil</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Contato -->
+<section id="contato">
+  <div class="container">
+    <div class="card contact-box reveal">
+      <div>
+        <span class="eyebrow">Contato</span>
+        <h2>Fale com a gente.</h2>
+        <p>Sugestões, dúvidas, parcerias ou feedback sobre os apps: seu recado ajuda a gente a melhorar.</p>
+        <a class="mail-link" href="mailto:contato@insightmobile.com.br">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+          contato@insightmobile.com.br
+        </a>
+      </div>
+      <form onsubmit="sendEmail(event)">
+        <input type="text" id="subject" placeholder="Assunto" aria-label="Assunto" required>
+        <textarea id="message" placeholder="Digite sua mensagem" aria-label="Mensagem" rows="6" required></textarea>
+        <button type="submit" class="btn btn-primary">
+          Enviar mensagem
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Rodapé -->
 <footer>
-  © 2026 Insight Mobile Tech
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand" style="margin-bottom:14px;"><img src="logo-insight.png" alt="">Insight Mobile Tech</a>
+        <p style="margin:0;max-width:320px;">Apps e jogos mobile feitos com carinho no Brasil.</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul>
+          <li><a href="copago.html">Copa Go!</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.futhub" target="_blank" rel="noopener">Fut Hub</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.ghostrush" target="_blank" rel="noopener">Ghost Rush</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.reflexrush" target="_blank" rel="noopener">ReflexRush</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.oraculofc" target="_blank" rel="noopener">Oráculo FC</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.medidafacil" target="_blank" rel="noopener">Medida Fácil</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.insight.economiafacil" target="_blank" rel="noopener">Economia Fácil</a></li>
+          <li><a href="#em-breve">Em breve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="futhub/politica-de-privacidade.html">Privacidade: Fut Hub</a></li>
+          <li><a href="futhub/termos-de-uso.html">Termos de uso: Fut Hub</a></li>
+          <li><a href="mailto:contato@insightmobile.com.br">contato@insightmobile.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Insight Mobile Tech · CNPJ 42.009.093/0001-65</span>
+      <span>Feito no Brasil 🇧🇷</span>
+    </div>
+  </div>
 </footer>
+
+<script>
+  function sendEmail(event) {
+    event.preventDefault();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+    window.location.href =
+      "mailto:contato@insightmobile.com.br" +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(message);
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Celular do topo: alterna entre as telas dos jogos
+  (function () {
+    const slides = document.querySelectorAll("#screens img");
+    const dotsBox = document.getElementById("dots");
+    let current = 0, timer;
+    const dots = [...slides].map((_, i) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Mostrar tela " + (i + 1));
+      b.addEventListener("click", () => { show(i); restart(); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function show(i) {
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = i;
+      slides[current].classList.add("active");
+      dots[current].classList.add("active");
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(() => show((current + 1) % slides.length), 3000);
+    }
+    dots[0].classList.add("active");
+    restart();
+  })();
+
+  // Borda da navegação ao rolar
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
+
+  // Animação de entrada ao rolar
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    io.observe(el);
+  });
+
+  // Brilho que segue o mouse nos cards
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+</script>
 
 </body>
 </html>
