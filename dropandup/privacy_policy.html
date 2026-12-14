@@ -8,83 +8,125 @@
 <link rel="canonical" href="https://www.insightmobile.com.br/dropandup/privacy_policy.html">
 <style>
   :root {
-    --bg: #eef7fd; --card: #ffffff; --text: #2b2f4a; --muted: #5b6180;
-    --accent: #1f6fb2; --border: #d5e5f0;
+    --bg: #eef7fd;
+    --surface: #ffffff;
+    --surface-high: #ddeefa;
+    --outline: #d5e5f0;
+    --text: #2b2f4a;
+    --text-2: #5b6180;
+    --accent: #1f6fb2;
+    --header-bg: rgba(238, 247, 253, .92);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #14182a; --card: #1d2238; --text: #ecf0fa; --muted: #a8b0cc; --accent: #7cc4ff; --border: #2f3654; }
+    :root {
+      --bg: #14182a;
+      --surface: #1d2238;
+      --surface-high: #283050;
+      --outline: #2f3654;
+      --text: #ecf0fa;
+      --text-2: #a8b0cc;
+      --accent: #7cc4ff;
+      --header-bg: rgba(20, 24, 42, .92);
+    }
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   header {
     position: sticky; top: 0; z-index: 1;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--outline);
   }
-  header strong { font-size: 18px; }
+  .bar {
+    max-width: 760px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
   .langs { display: flex; gap: 8px; }
   .langs button {
-    display: flex; padding: 3px; border: 2px solid transparent; border-radius: 6px;
-    background: none; cursor: pointer; opacity: .55; transition: opacity .15s, border-color .15s;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
   }
-  .langs button:hover { opacity: .9; }
-  .langs button[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
-  .langs svg { display: block; width: 34px; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  .langs button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--text); background: var(--surface-high);
+  }
+  .langs svg { width: 24px; height: 16px; border-radius: 3px; display: block; }
   main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
-  h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
-  h2 { margin: 32px 0 8px; font-size: 20px; }
-  .meta { color: var(--muted); margin: 0 0 24px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .meta { color: var(--text-2); margin: 0 0 24px; }
+  .summary {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-bottom: 8px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; letter-spacing: -.01em; }
+  p, li { color: var(--text); }
+  li + li { margin-top: 4px; }
   a { color: var(--accent); }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
-  .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+  footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
   [data-lang] { display: none; }
   html[lang="en"] [data-lang="en"], html[lang="pt-BR"] [data-lang="pt"] { display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
 </style>
 </head>
 <body>
 
 <header>
-  <strong>Drop &amp; Up</strong>
-  <nav class="langs" aria-label="Language / Idioma">
-    <button type="button" data-set-lang="pt" aria-label="Português (Brasil)" title="Português (Brasil)">
-      <!-- Bandeira do Brasil (simplificada) -->
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <rect width="200" height="140" fill="#009C3B"/>
-        <polygon points="17,70 100,12 183,70 100,128" fill="#FFDF00"/>
-        <circle cx="100" cy="70" r="35" fill="#002776"/>
-        <clipPath id="br-globe"><circle cx="100" cy="70" r="35"/></clipPath>
-        <path d="M62 62 Q100 50 138 78" fill="none" stroke="#fff" stroke-width="6" clip-path="url(#br-globe)"/>
-        <g fill="#fff">
-          <circle cx="88" cy="84" r="1.8"/><circle cx="100" cy="90" r="1.8"/><circle cx="112" cy="84" r="1.8"/>
-          <circle cx="94" cy="96" r="1.5"/><circle cx="106" cy="96" r="1.5"/><circle cx="118" cy="92" r="1.5"/>
-        </g>
-      </svg>
-    </button>
-    <button type="button" data-set-lang="en" aria-label="English" title="English">
-      <!-- Bandeira dos EUA (simplificada) -->
-      <svg viewBox="0 0 190 100" aria-hidden="true">
-        <rect width="190" height="100" fill="#fff"/>
-        <g fill="#B22234">
-          <rect y="0" width="190" height="7.69"/><rect y="15.38" width="190" height="7.69"/>
-          <rect y="30.77" width="190" height="7.69"/><rect y="46.15" width="190" height="7.69"/>
-          <rect y="61.54" width="190" height="7.69"/><rect y="76.92" width="190" height="7.69"/>
-          <rect y="92.31" width="190" height="7.69"/>
-        </g>
-        <rect width="76" height="53.85" fill="#3C3B6E"/>
-        <g fill="#fff">
-          <circle cx="8" cy="6" r="2.4"/><circle cx="20.5" cy="6" r="2.4"/><circle cx="33" cy="6" r="2.4"/><circle cx="45.5" cy="6" r="2.4"/><circle cx="58" cy="6" r="2.4"/><circle cx="70.5" cy="6" r="2.4"/>
-          <circle cx="14" cy="16.5" r="2.4"/><circle cx="26.5" cy="16.5" r="2.4"/><circle cx="39" cy="16.5" r="2.4"/><circle cx="51.5" cy="16.5" r="2.4"/><circle cx="64" cy="16.5" r="2.4"/>
-          <circle cx="8" cy="27" r="2.4"/><circle cx="20.5" cy="27" r="2.4"/><circle cx="33" cy="27" r="2.4"/><circle cx="45.5" cy="27" r="2.4"/><circle cx="58" cy="27" r="2.4"/><circle cx="70.5" cy="27" r="2.4"/>
-          <circle cx="14" cy="37.5" r="2.4"/><circle cx="26.5" cy="37.5" r="2.4"/><circle cx="39" cy="37.5" r="2.4"/><circle cx="51.5" cy="37.5" r="2.4"/><circle cx="64" cy="37.5" r="2.4"/>
-          <circle cx="8" cy="48" r="2.4"/><circle cx="20.5" cy="48" r="2.4"/><circle cx="33" cy="48" r="2.4"/><circle cx="45.5" cy="48" r="2.4"/><circle cx="58" cy="48" r="2.4"/><circle cx="70.5" cy="48" r="2.4"/>
-        </g>
-      </svg>
-    </button>
-  </nav>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="pt">Voltar</span><span data-lang="en">Back</span></a>
+      <div class="brand">Drop &amp; <span>Up</span></div>
+    </div>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="pt" aria-pressed="false" title="Português (Brasil)">
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <rect width="28" height="20" fill="#009C3B"/>
+          <path d="M14 2.2 25.6 10 14 17.8 2.4 10z" fill="#FFDF00"/>
+          <circle cx="14" cy="10" r="4.6" fill="#002776"/>
+          <path d="M9.5 9.1c3-.9 6.3-.6 9 .9" stroke="#fff" stroke-width=".8" fill="none"/>
+        </svg>
+        PT
+      </button>
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">
+        <svg viewBox="0 0 38 20" aria-hidden="true">
+          <rect width="38" height="20" fill="#B22234"/>
+          <g fill="#fff">
+            <rect y="1.54" width="38" height="1.54"/><rect y="4.62" width="38" height="1.54"/>
+            <rect y="7.69" width="38" height="1.54"/><rect y="10.77" width="38" height="1.54"/>
+            <rect y="13.85" width="38" height="1.54"/><rect y="16.92" width="38" height="1.54"/>
+          </g>
+          <rect width="15.2" height="10.77" fill="#3C3B6E"/>
+          <g fill="#fff">
+            <circle cx="2" cy="1.8" r=".6"/><circle cx="5" cy="1.8" r=".6"/><circle cx="8" cy="1.8" r=".6"/><circle cx="11" cy="1.8" r=".6"/><circle cx="14" cy="1.8" r=".6"/>
+            <circle cx="3.5" cy="3.9" r=".6"/><circle cx="6.5" cy="3.9" r=".6"/><circle cx="9.5" cy="3.9" r=".6"/><circle cx="12.5" cy="3.9" r=".6"/>
+            <circle cx="2" cy="6" r=".6"/><circle cx="5" cy="6" r=".6"/><circle cx="8" cy="6" r=".6"/><circle cx="11" cy="6" r=".6"/><circle cx="14" cy="6" r=".6"/>
+            <circle cx="3.5" cy="8.1" r=".6"/><circle cx="6.5" cy="8.1" r=".6"/><circle cx="9.5" cy="8.1" r=".6"/><circle cx="12.5" cy="8.1" r=".6"/>
+          </g>
+        </svg>
+        EN
+      </button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -94,7 +136,7 @@
   <h1>Privacy Policy</h1>
   <p class="meta">Drop &amp; Up · Insight Mobile Tech · Effective date: December 9, 2026</p>
 
-  <div class="box">
+  <div class="summary">
     <p><strong>In short:</strong> Drop &amp; Up has no accounts and we do not collect your name, email, contacts, photos or precise location. Your progress stays on your device. The game shows ads (Google AdMob) and uses Google services (Firebase Remote Config and Google Play) that process some device data, as explained below.</p>
   </div>
 
@@ -157,7 +199,7 @@
   <h1>Política de Privacidade</h1>
   <p class="meta">Drop &amp; Up · Insight Mobile Tech · Vigente a partir de: 9 de dezembro de 2026</p>
 
-  <div class="box">
+  <div class="summary">
     <p><strong>Resumo:</strong> o Drop &amp; Up não tem contas e nós não coletamos seu nome, e-mail, contatos, fotos ou localização precisa. Seu progresso fica no seu aparelho. O jogo exibe anúncios (Google AdMob) e usa serviços do Google (Firebase Remote Config e Google Play) que tratam alguns dados do aparelho, como explicado abaixo.</p>
   </div>
 
@@ -242,6 +284,15 @@
       });
     });
   })();
+</script>
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
 </script>
 </body>
 </html>

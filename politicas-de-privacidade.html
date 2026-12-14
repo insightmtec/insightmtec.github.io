@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas de Privacidade · Insight Mobile Tech</title>
+  <meta name="description" content="Políticas de privacidade dos apps e jogos da Insight Mobile Tech.">
+  <meta name="theme-color" content="#0b0b12">
+  <link rel="icon" href="logo-insight.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #a1a1b5;
+      --orange: #ff8a1f;
+      --grad: linear-gradient(135deg, #ffb627 0%, #ff8a1f 45%, #ff5e3a 100%);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Sora', 'Inter', sans-serif; letter-spacing: -0.02em; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    .container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.3; }
+    .blob.b1 { width: 520px; height: 520px; background: #ff8a1f; top: -200px; right: -160px; }
+    .blob.b2 { width: 440px; height: 440px; background: #6d3cff; bottom: -200px; left: -200px; opacity: 0.2; }
+
+    header { padding: 28px 0; }
+    .back { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+    .back:hover { color: var(--text); }
+    .back img { width: 32px; height: 32px; border-radius: 8px; }
+
+    main { padding: 24px 0 64px; }
+    h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 36px; }
+
+    .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      transition: border-color .2s, transform .2s, background .2s;
+    }
+    .item:hover { border-color: rgba(255, 138, 31, 0.5); background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+    .item img { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+    .item .name { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 17px; }
+    .item .kind { color: var(--muted); font-size: 13px; }
+    .item .arrow { margin-left: auto; color: var(--muted); font-size: 20px; transition: color .2s, transform .2s; }
+    .item:hover .arrow { color: var(--orange); transform: translateX(3px); }
+
+    footer { border-top: 1px solid var(--card-border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="back"><img src="logo-insight.png" alt="Insight Mobile Tech"> ← Voltar para o site</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Políticas de <span class="grad-text">Privacidade</span></h1>
+      <p class="lead">Escolha um app ou jogo para ver a política de privacidade correspondente.</p>
+
+      <ul class="list">
+        <li><a class="item" href="ghostrush/privacy_policy.html">
+          <img src="img/icones/ghostrush.png" alt="">
+          <div><div class="name">Ghost Rush</div><div class="kind">Jogo</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="reflexrush/privacy_policy.html">
+          <img src="img/icones/reflexrush.png" alt="">
+          <div><div class="name">ReflexRush</div><div class="kind">Jogo</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="lineup/privacy_policy.html">
+          <img src="img/icones/lineup.png" alt="">
+          <div><div class="name">Line Up!</div><div class="kind">Jogo</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="boolevator/privacy_policy.html">
+          <img src="img/icones/boolevator.png" alt="">
+          <div><div class="name">Boolevator</div><div class="kind">Jogo</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="dropandup/privacy_policy.html">
+          <img src="img/icones/dropandup.png" alt="">
+          <div><div class="name">Drop &amp; Up</div><div class="kind">Jogo</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="oraculoFC/politica-de-privacidade.html">
+          <img src="img/icones/oraculofc.png" alt="">
+          <div><div class="name">Oráculo FC</div><div class="kind">App</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="futhub/politica-de-privacidade.html">
+          <img src="logo-futhub.png" alt="">
+          <div><div class="name">Fut Hub</div><div class="kind">App</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="medidafacil/politica-de-privacidade.html">
+          <img src="img/icones/medidafacil.png" alt="">
+          <div><div class="name">Medida Fácil</div><div class="kind">App</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+        <li><a class="item" href="economiafacil/politica-de-privacidade.html">
+          <img src="img/icones/economiafacil.png" alt="">
+          <div><div class="name">Economia Fácil</div><div class="kind">App</div></div>
+          <span class="arrow">→</span>
+        </a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Insight Mobile Tech · <a href="mailto:contato@insightmobile.com.br">contato@insightmobile.com.br</a>
+    </div>
+  </footer>
+</body>
+</html>

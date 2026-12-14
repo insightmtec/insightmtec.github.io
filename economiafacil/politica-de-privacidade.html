@@ -5,123 +5,108 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Política de Privacidade - Economia Fácil</title>
-    <style>
-        :root {
-            --bg: #f6f8f4;
-            --card: #ffffff;
-            --text: #24302a;
-            --muted: #5f6f66;
-            --accent: #61c253;
-            --border: #dfe7dd;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(180deg, #edf5eb 0%, var(--bg) 140px);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        .wrap {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 32px 20px 56px;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #61c253 0%, #4aa842 100%);
-            color: #fff;
-            border-radius: 24px;
-            padding: 28px 24px;
-            box-shadow: 0 12px 30px rgba(46, 97, 37, 0.18);
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            margin: 0 0 8px;
-            font-size: clamp(28px, 5vw, 42px);
-            line-height: 1.1;
-        }
-
-        .hero p {
-            margin: 0;
-            font-size: 16px;
-            opacity: 0.96;
-            max-width: 70ch;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 16px;
-            box-shadow: 0 10px 24px rgba(45, 58, 45, 0.05);
-        }
-
-        h2 {
-            margin: 0 0 12px;
-            color: var(--accent);
-            font-size: 22px;
-        }
-
-        h3 {
-            margin: 22px 0 10px;
-            font-size: 18px;
-        }
-
-        p,
-        li {
-            color: var(--text);
-            font-size: 16px;
-        }
-
-        ul {
-            margin: 10px 0 0 22px;
-            padding: 0;
-        }
-
-        .meta {
-            color: var(--muted);
-            font-size: 14px;
-            margin-top: 8px;
-        }
-
-        a {
-            color: #318f28;
-            word-break: break-word;
-        }
-
-        .footer {
-            color: var(--muted);
-            font-size: 14px;
-            text-align: center;
-            margin-top: 18px;
-        }
-
-        code {
-            background: #eff6ed;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-size: 0.95em;
-        }
-    </style>
+<style>
+  :root {
+    --bg: #f6f8f4;
+    --surface: #ffffff;
+    --surface-high: #e6f4e2;
+    --outline: #dfe7dd;
+    --text: #24302a;
+    --text-2: #5f6f66;
+    --accent: #318f28;
+    --header-bg: rgba(246, 248, 244, .92);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111813;
+      --surface: #19231b;
+      --surface-high: #223a22;
+      --outline: #2a3a2c;
+      --text: #eaf3e8;
+      --text-2: #a3b8a6;
+      --accent: #6fd35f;
+      --header-bg: rgba(17, 24, 19, .92);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body > header {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--outline);
+  }
+  .bar {
+    max-width: 760px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .langs { display: flex; gap: 8px; }
+  .langs button {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  }
+  .langs button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--text); background: var(--surface-high);
+  }
+  .langs svg { width: 24px; height: 16px; border-radius: 3px; display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .meta { color: var(--text-2); margin: 0 0 24px; }
+  .meta .dot::before { content: " · "; }
+  .summary {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-bottom: 8px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; letter-spacing: -.01em; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: var(--text); }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
+  a { word-break: break-word; }
+  section .meta { font-size: 14px; margin: 0; }
+  footer p { margin: 0; }
+</style>
 </head>
 
 <body>
-    <main class="wrap">
-        <section class="hero">
-            <h1>Política de Privacidade</h1>
-            <p>Economia Fácil</p>
-            <p class="meta">Última atualização: 10 de junho de 2026</p>
-        </section>
+<header>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</a>
+      <div class="brand">Economia <span>Fácil</span></div>
+    </div>
+  </div>
+</header>
 
-        <section class="card">
+    <main>
+        <h1>Política de Privacidade</h1>
+        <p class="meta">Economia Fácil<span class="dot"></span>Última atualização: 10 de junho de 2026</p>
+
+        <section>
             <h2>Visão geral</h2>
             <p>
                 Esta Política de Privacidade descreve como o aplicativo <strong>Economia Fácil</strong> trata
@@ -133,7 +118,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Declaração de independência</h2>
             <p>
                 O Economia Fácil é um aplicativo privado e independente. Ele não é um aplicativo governamental, não
@@ -148,7 +133,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Fontes oficiais dos dados</h2>
             <p>
                 Quando o app exibe indicadores econômicos, a referência original é sempre uma fonte oficial pública.
@@ -163,7 +148,7 @@
             </ul>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Informações que o app pode coletar</h2>
             <p>O app pode usar serviços de terceiros e coletar ou processar os seguintes tipos de dados:</p>
             <ul>
@@ -182,7 +167,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Como as informações são usadas</h2>
             <ul>
                 <li>exibir e melhorar o conteúdo do app;</li>
@@ -193,7 +178,7 @@
             </ul>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Compartilhamento com terceiros</h2>
             <p>
                 O app pode compartilhar informações com fornecedores de tecnologia usados para analytics, anúncios,
@@ -206,7 +191,7 @@
             </ul>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Isenção sobre conteúdo e uso</h2>
             <p>
                 As informações exibidas no app são fornecidas para consulta geral e não constituem aconselhamento
@@ -216,7 +201,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Armazenamento e segurança</h2>
             <p>
                 Adotamos medidas razoáveis para proteger as informações tratadas pelo aplicativo. No entanto, nenhum
@@ -224,7 +209,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Dados pessoais</h2>
             <p>
                 O Economia Fácil não solicita cadastro de conta do usuário para navegação básica do conteúdo.
@@ -233,7 +218,7 @@
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Direitos do usuário</h2>
             <p>Dependendo da sua localização, você pode ter direitos relacionados a:</p>
             <ul>
@@ -245,14 +230,14 @@
             </ul>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Alterações nesta política</h2>
             <p>
                 Esta política pode ser atualizada periodicamente. A versão mais recente ficará disponível nesta página.
             </p>
         </section>
 
-        <section class="card">
+        <section>
             <h2>Contato</h2>
             <p>
                 Se você tiver dúvidas sobre esta Política de Privacidade ou sobre as fontes utilizadas pelo app,
@@ -260,10 +245,19 @@
             </p>
         </section>
 
-        <div class="footer">
+        <footer>
             <p>Economia Fácil</p>
-        </div>
+        </footer>
     </main>
-</body>
 
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>
+</body>
 </html>

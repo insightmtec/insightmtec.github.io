@@ -8,11 +8,13 @@
 <style>
   :root {
     --bg: #1B1B3A;
-    --panel: #2A2A55;
+    --surface: #2A2A55;
+    --surface-high: #36366B;
+    --outline: #3A3A6E;
     --text: #FFFFFF;
-    --muted: #C9C9E6;
+    --text-2: #C9C9E6;
     --accent: #FFD23F;
-    --link: #3DB8FF;
+    --header-bg: rgba(27, 27, 58, .92);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -20,84 +22,107 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   header {
     position: sticky; top: 0; z-index: 1;
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--outline);
+  }
+  .bar {
+    max-width: 760px; margin: 0 auto; padding: 12px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 20px;
-    background: rgba(27, 27, 58, 0.94);
-    border-bottom: 1px solid var(--panel);
   }
-  .brand { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
-  .flags { display: flex; gap: 8px; }
-  .flags button {
-    display: flex; align-items: center; justify-content: center;
-    width: 48px; height: 40px; padding: 4px;
-    background: transparent; border: 2px solid transparent; border-radius: 8px;
-    cursor: pointer; opacity: .55;
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .langs { display: flex; gap: 8px; }
+  .langs button {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
   }
-  .flags button:hover, .flags button:focus-visible { opacity: 1; outline: none; border-color: var(--muted); }
-  .flags button[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
-  .flags svg { width: 36px; height: 25px; border-radius: 3px; display: block; }
-  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
-  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; }
-  h2 { color: var(--accent); font-size: 20px; margin: 32px 0 8px; }
+  .langs button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--text); background: var(--surface-high);
+  }
+  .langs svg { width: 24px; height: 16px; border-radius: 3px; display: block; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .meta { color: var(--text-2); margin: 0 0 24px; }
+  .summary {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-bottom: 8px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; letter-spacing: -.01em; }
   p, li { color: var(--text); }
-  .meta { color: var(--muted); margin: 0 0 24px; }
-  .box { background: var(--panel); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
-  ul { padding-left: 22px; }
-  a { color: var(--link); }
-  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 0 20px 32px; }
-  /* Without JavaScript both languages are shown; the script hides one. */
-  body.en .lang-pt, body.pt .lang-en { display: none; }
-  .lang-en + .lang-pt { border-top: 1px solid var(--panel); }
-  body.en .lang-en + .lang-pt, body.pt .lang-en + .lang-pt { border-top: 0; }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="pt-BR"] [data-lang="pt"] { display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
 </style>
 </head>
 <body>
 <header>
-  <span class="brand">Line Up</span>
-  <nav class="flags" aria-label="Idioma / Language">
-    <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">
-      <!-- United States -->
-      <svg viewBox="0 0 76 40" aria-hidden="true">
-        <rect width="76" height="40" fill="#B22234"/>
-        <g fill="#FFFFFF">
-          <rect y="3.08" width="76" height="3.08"/><rect y="9.23" width="76" height="3.08"/>
-          <rect y="15.38" width="76" height="3.08"/><rect y="21.54" width="76" height="3.08"/>
-          <rect y="27.69" width="76" height="3.08"/><rect y="33.85" width="76" height="3.08"/>
-        </g>
-        <rect width="30.4" height="21.54" fill="#3C3B6E"/>
-        <g fill="#FFFFFF">
-          <circle cx="4" cy="3.5" r="1.1"/><circle cx="10" cy="3.5" r="1.1"/><circle cx="16" cy="3.5" r="1.1"/><circle cx="22" cy="3.5" r="1.1"/><circle cx="28" cy="3.5" r="1.1"/>
-          <circle cx="7" cy="7.5" r="1.1"/><circle cx="13" cy="7.5" r="1.1"/><circle cx="19" cy="7.5" r="1.1"/><circle cx="25" cy="7.5" r="1.1"/>
-          <circle cx="4" cy="11.5" r="1.1"/><circle cx="10" cy="11.5" r="1.1"/><circle cx="16" cy="11.5" r="1.1"/><circle cx="22" cy="11.5" r="1.1"/><circle cx="28" cy="11.5" r="1.1"/>
-          <circle cx="7" cy="15.5" r="1.1"/><circle cx="13" cy="15.5" r="1.1"/><circle cx="19" cy="15.5" r="1.1"/><circle cx="25" cy="15.5" r="1.1"/>
-          <circle cx="4" cy="19" r="1.1"/><circle cx="10" cy="19" r="1.1"/><circle cx="16" cy="19" r="1.1"/><circle cx="22" cy="19" r="1.1"/><circle cx="28" cy="19" r="1.1"/>
-        </g>
-      </svg>
-    </button>
-    <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)">
-      <!-- Brazil -->
-      <svg viewBox="0 0 70 49" aria-hidden="true">
-        <rect width="70" height="49" fill="#009C3B"/>
-        <polygon points="35,5 65,24.5 35,44 5,24.5" fill="#FFDF00"/>
-        <circle cx="35" cy="24.5" r="10.5" fill="#002776"/>
-        <path d="M24.8 22.2 Q35 19.6 45.2 26.6 L44.6 28.6 Q35 21.8 25.2 24.4 Z" fill="#FFFFFF"/>
-      </svg>
-    </button>
-  </nav>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="en">Back</span><span data-lang="pt">Voltar</span></a>
+      <div class="brand">Line <span>Up</span></div>
+    </div>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">
+        <svg viewBox="0 0 38 20" aria-hidden="true">
+          <rect width="38" height="20" fill="#B22234"/>
+          <g fill="#fff">
+            <rect y="1.54" width="38" height="1.54"/><rect y="4.62" width="38" height="1.54"/>
+            <rect y="7.69" width="38" height="1.54"/><rect y="10.77" width="38" height="1.54"/>
+            <rect y="13.85" width="38" height="1.54"/><rect y="16.92" width="38" height="1.54"/>
+          </g>
+          <rect width="15.2" height="10.77" fill="#3C3B6E"/>
+          <g fill="#fff">
+            <circle cx="2" cy="1.8" r=".6"/><circle cx="5" cy="1.8" r=".6"/><circle cx="8" cy="1.8" r=".6"/><circle cx="11" cy="1.8" r=".6"/><circle cx="14" cy="1.8" r=".6"/>
+            <circle cx="3.5" cy="3.9" r=".6"/><circle cx="6.5" cy="3.9" r=".6"/><circle cx="9.5" cy="3.9" r=".6"/><circle cx="12.5" cy="3.9" r=".6"/>
+            <circle cx="2" cy="6" r=".6"/><circle cx="5" cy="6" r=".6"/><circle cx="8" cy="6" r=".6"/><circle cx="11" cy="6" r=".6"/><circle cx="14" cy="6" r=".6"/>
+            <circle cx="3.5" cy="8.1" r=".6"/><circle cx="6.5" cy="8.1" r=".6"/><circle cx="9.5" cy="8.1" r=".6"/><circle cx="12.5" cy="8.1" r=".6"/>
+          </g>
+        </svg>
+        EN
+      </button>
+      <button type="button" data-set-lang="pt" aria-pressed="false" title="Português (Brasil)">
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <rect width="28" height="20" fill="#009C3B"/>
+          <path d="M14 2.2 25.6 10 14 17.8 2.4 10z" fill="#FFDF00"/>
+          <circle cx="14" cy="10" r="4.6" fill="#002776"/>
+          <path d="M9.5 9.1c3-.9 6.3-.6 9 .9" stroke="#fff" stroke-width=".8" fill="none"/>
+        </svg>
+        PT
+      </button>
+    </div>
+  </div>
 </header>
 
 <main>
 
 <!-- ======================================================= ENGLISH -->
-<section class="lang-en" lang="en">
+<article data-lang="en" lang="en">
   <h1>Privacy Policy</h1>
   <p class="meta">Line Up · Insight Mobile · Effective date: December 13, 2026</p>
 
-  <div class="box">
+  <div class="summary">
     <strong>In short:</strong> Line Up does not ask for your name, e-mail or any account, and we do not run servers that
     receive your data. Your score and settings stay on your device. The app shows ads through Google AdMob,
     and Google may collect some device data to show and measure those ads, as described below.
@@ -166,14 +191,14 @@
 
   <h2>9. Contact</h2>
   <p>Insight Mobile — <a href="mailto:contato@insightmobile.com.br">contato@insightmobile.com.br</a></p>
-</section>
+</article>
 
 <!-- ======================================================= PORTUGUÊS -->
-<section class="lang-pt" lang="pt-BR">
+<article data-lang="pt" lang="pt-BR">
   <h1>Política de Privacidade</h1>
   <p class="meta">Line Up · Insight Mobile · Vigente desde: 13 de dezembro de 2026</p>
 
-  <div class="box">
+  <div class="summary">
     <strong>Resumo:</strong> o Line Up não pede seu nome, e-mail nem cadastro, e não temos servidores que recebam seus
     dados. Seus pontos e opções ficam no seu aparelho. O app exibe anúncios do Google AdMob, e o Google pode coletar
     alguns dados do aparelho para exibir e medir esses anúncios, como explicado abaixo.
@@ -242,38 +267,45 @@
 
   <h2>9. Contato</h2>
   <p>Insight Mobile — <a href="mailto:contato@insightmobile.com.br">contato@insightmobile.com.br</a></p>
-</section>
+</article>
 
+  <footer>© 2026 Insight Mobile</footer>
 </main>
-
-<footer>© 2026 Insight Mobile</footer>
 
 <script>
   (function () {
-    var buttons = document.querySelectorAll('.flags button');
-    function setLang(lang) {
-      document.body.classList.remove('en', 'pt');
-      document.body.classList.add(lang);
+    var KEY = 'lineup-privacy-lang';
+    function apply(lang) {
       document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
       document.title = lang === 'pt' ? 'Line Up — Política de Privacidade' : 'Line Up — Privacy Policy';
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-lang') === lang));
-      }
-      try { localStorage.setItem('lineup-privacy-lang', lang); } catch (e) {}
-    }
-    // Order: ?lang=en|pt in the URL, then the last choice, then the browser language.
-    var fromUrl = (location.search.match(/[?&]lang=(en|pt)/) || [])[1];
-    var saved = null;
-    try { saved = localStorage.getItem('lineup-privacy-lang'); } catch (e) {}
-    var browser = (navigator.language || 'en').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
-    setLang(fromUrl || saved || browser);
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener('click', function () {
-        setLang(this.getAttribute('data-lang'));
-        window.scrollTo(0, 0);
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
       });
     }
+    // Order: ?lang=en|pt in the URL, then the last choice, then the browser language.
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var browser = (navigator.language || 'en').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+    apply(param === 'pt' || param === 'en' ? param : (saved || browser));
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-set-lang');
+        apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        window.scrollTo(0, 0);
+      });
+    });
   })();
+</script>
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
 </script>
 </body>
 </html>

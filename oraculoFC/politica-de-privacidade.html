@@ -4,183 +4,163 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Política de Privacidade — Oráculo FC</title>
-    <style>
-        :root {
-          --accent: #7A9900;
-          --bg: #ffffff;
-          --text: #1a1a1a;
-          --text-secondary: #555555;
-          --border: #e5e5e5;
-          --surface: #f7f7f7;
-        }
-        * { box-sizing: border-box; }
-        body {
-          margin: 0;
-          padding: 0;
-          background: var(--bg);
-          color: var(--text);
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          line-height: 1.65;
-        }
-        .container {
-          max-width: 780px;
-          margin: 0 auto;
-          padding: 48px 24px 96px;
-        }
-        header {
-          margin-bottom: 40px;
-          padding-bottom: 24px;
-          border-bottom: 1px solid var(--border);
-        }
-        h1 {
-          font-size: 28px;
-          font-weight: 800;
-          margin: 0 0 8px;
-          color: var(--text);
-        }
-        .subtitle {
-          color: var(--text-secondary);
-          font-size: 14px;
-          margin: 0;
-        }
-        .subtitle strong { color: var(--text); }
-        h2 {
-          font-size: 19px;
-          font-weight: 700;
-          margin: 40px 0 12px;
-          padding-top: 4px;
-          color: var(--text);
-        }
-        h2 .num {
-          color: var(--accent);
-          margin-right: 8px;
-        }
-        h3 {
-          font-size: 15px;
-          font-weight: 700;
-          margin: 20px 0 8px;
-          color: var(--text);
-        }
-        p { margin: 0 0 14px; color: var(--text); }
-        ul, ol { margin: 0 0 14px; padding-left: 22px; }
-        li { margin-bottom: 6px; }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin: 0 0 16px;
-          font-size: 14px;
-        }
-        th, td {
-          text-align: left;
-          padding: 10px 12px;
-          border-bottom: 1px solid var(--border);
-          vertical-align: top;
-        }
-        th {
-          background: var(--surface);
-          font-weight: 700;
-          font-size: 13px;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
-          color: var(--text-secondary);
-        }
-        a { color: var(--accent); text-decoration: underline; }
-        .contact-box {
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 20px;
-          margin-top: 12px;
-        }
-        .contact-box p { margin: 4px 0; }
-        footer {
-          margin-top: 48px;
-          padding-top: 20px;
-          border-top: 1px solid var(--border);
-          color: var(--text-secondary);
-          font-size: 13px;
-        }
-
-        /* Language switcher */
-        .lang-switcher {
-          position: fixed;
-          top: 16px;
-          right: 16px;
-          z-index: 100;
-          display: flex;
-          gap: 8px;
-          background: rgba(255, 255, 255, 0.9);
-          backdrop-filter: blur(6px);
-          border: 1px solid var(--border);
-          border-radius: 999px;
-          padding: 6px;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-        .flag-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 34px;
-          height: 26px;
-          padding: 0;
-          border: 2px solid transparent;
-          border-radius: 6px;
-          background: transparent;
-          cursor: pointer;
-          opacity: 0.5;
-          transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-        }
-        .flag-btn svg { display: block; width: 100%; height: 100%; border-radius: 3px; }
-        .flag-btn:hover { opacity: 0.85; transform: translateY(-1px); }
-        .flag-btn.active { opacity: 1; border-color: var(--accent); }
-
-        .lang-content { display: none; }
-        .lang-content.active { display: block; }
-
-        @media (max-width: 480px) {
-          .lang-switcher { top: 10px; right: 10px; padding: 5px; gap: 6px; }
-          .flag-btn { width: 28px; height: 21px; }
-          .container { padding-top: 64px; }
-        }
-    </style>
+<style>
+  :root {
+    --bg: #fbfcf5;
+    --surface: #f3f6e6;
+    --surface-high: #eef5cc;
+    --outline: #e2e6d2;
+    --text: #1a1a1a;
+    --text-2: #555555;
+    --accent: #7A9900;
+    --header-bg: rgba(251, 252, 245, .92);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12140c;
+      --surface: #1b1e12;
+      --surface-high: #2c3412;
+      --outline: #2e3320;
+      --text: #f1f3e8;
+      --text-2: #b0b59c;
+      --accent: #d4ee1f;
+      --header-bg: rgba(18, 20, 12, .92);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body > header {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--outline);
+  }
+  .bar {
+    max-width: 760px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .langs { display: flex; gap: 8px; }
+  .langs button {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  }
+  .langs button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--text); background: var(--surface-high);
+  }
+  .langs svg { width: 24px; height: 16px; border-radius: 3px; display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .meta { color: var(--text-2); margin: 0 0 24px; }
+  .meta .dot::before { content: " · "; }
+  .summary {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-bottom: 8px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; letter-spacing: -.01em; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: var(--text); }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
+  [data-lang] { display: none; }
+  html[lang="pt-BR"] [data-lang="pt"], html[lang="en"] [data-lang="en"], html[lang="es"] [data-lang="es"] { display: block; }
+  .intro { margin-bottom: 24px; }
+  .intro .meta { margin: 0; }
+  .intro .meta strong { color: var(--text); }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--outline); vertical-align: top; }
+  th {
+    background: var(--surface); font-weight: 700; font-size: 13px;
+    text-transform: uppercase; letter-spacing: .03em; color: var(--text-2);
+  }
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-top: 12px;
+  }
+  .contact-box p { margin: 4px 0; }
+  main footer { border-top: 1px solid var(--outline); padding-top: 16px; }
+</style>
 </head>
 <body>
+<header>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="pt">Voltar</span><span data-lang="en">Back</span><span data-lang="es">Volver</span></a>
+      <div class="brand">Oráculo <span>FC</span></div>
+    </div>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="false" title="Português (Brasil)">
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <rect width="28" height="20" fill="#009C3B"/>
+          <path d="M14 2.2 25.6 10 14 17.8 2.4 10z" fill="#FFDF00"/>
+          <circle cx="14" cy="10" r="4.6" fill="#002776"/>
+          <path d="M9.5 9.1c3-.9 6.3-.6 9 .9" stroke="#fff" stroke-width=".8" fill="none"/>
+        </svg>
+        PT
+      </button>
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">
+        <svg viewBox="0 0 38 20" aria-hidden="true">
+          <rect width="38" height="20" fill="#B22234"/>
+          <g fill="#fff">
+            <rect y="1.54" width="38" height="1.54"/><rect y="4.62" width="38" height="1.54"/>
+            <rect y="7.69" width="38" height="1.54"/><rect y="10.77" width="38" height="1.54"/>
+            <rect y="13.85" width="38" height="1.54"/><rect y="16.92" width="38" height="1.54"/>
+          </g>
+          <rect width="15.2" height="10.77" fill="#3C3B6E"/>
+          <g fill="#fff">
+            <circle cx="2" cy="1.8" r=".6"/><circle cx="5" cy="1.8" r=".6"/><circle cx="8" cy="1.8" r=".6"/><circle cx="11" cy="1.8" r=".6"/><circle cx="14" cy="1.8" r=".6"/>
+            <circle cx="3.5" cy="3.9" r=".6"/><circle cx="6.5" cy="3.9" r=".6"/><circle cx="9.5" cy="3.9" r=".6"/><circle cx="12.5" cy="3.9" r=".6"/>
+            <circle cx="2" cy="6" r=".6"/><circle cx="5" cy="6" r=".6"/><circle cx="8" cy="6" r=".6"/><circle cx="11" cy="6" r=".6"/><circle cx="14" cy="6" r=".6"/>
+            <circle cx="3.5" cy="8.1" r=".6"/><circle cx="6.5" cy="8.1" r=".6"/><circle cx="9.5" cy="8.1" r=".6"/><circle cx="12.5" cy="8.1" r=".6"/>
+          </g>
+        </svg>
+        EN
+      </button>
+      <button type="button" data-set-lang="es" aria-pressed="false" title="Español">
+        <svg viewBox="0 0 30 20" aria-hidden="true">
+          <rect width="30" height="20" fill="#AA151B"/>
+          <rect y="5" width="30" height="10" fill="#F1BF00"/>
+        </svg>
+        ES
+      </button>
+    </div>
+  </div>
+</header>
 
-<div class="lang-switcher">
-    <button class="flag-btn" data-lang="pt" onclick="setLang('pt')" aria-label="Português" title="Português">
-        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
-            <rect width="24" height="16" fill="#009c3b"/>
-            <polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/>
-            <circle cx="12" cy="8" r="3.4" fill="#002776"/>
-        </svg>
-    </button>
-    <button class="flag-btn" data-lang="en" onclick="setLang('en')" aria-label="English" title="English">
-        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
-            <rect width="24" height="16" fill="#ffffff"/>
-            <rect y="0" width="24" height="2" fill="#B22234"/>
-            <rect y="4" width="24" height="2" fill="#B22234"/>
-            <rect y="8" width="24" height="2" fill="#B22234"/>
-            <rect y="12" width="24" height="2" fill="#B22234"/>
-            <rect width="10" height="9" fill="#3C3B6E"/>
-        </svg>
-    </button>
-    <button class="flag-btn" data-lang="es" onclick="setLang('es')" aria-label="Español" title="Español">
-        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
-            <rect width="24" height="16" fill="#AA151B"/>
-            <rect y="4" width="24" height="8" fill="#F1BF00"/>
-        </svg>
-    </button>
-</div>
-
+<main>
 <!-- ==================== PORTUGUÊS ==================== -->
-<div class="lang-content" data-lang="pt">
+<div data-lang="pt">
     <div class="container">
 
-        <header>
+        <div class="intro">
             <h1>Política de Privacidade</h1>
-            <p class="subtitle"><strong>Oráculo FC</strong> — aplicativo de palpites de futebol (Brasileirão)<br>
+            <p class="meta"><strong>Oráculo FC</strong> — aplicativo de palpites de futebol (Brasileirão)<br>
                 Última atualização: 9 de julho de 2026</p>
-        </header>
+        </div>
 
         <p>
             A <strong>Insight Mobile Tech</strong> ("nós") desenvolve e mantém o aplicativo <strong>Oráculo FC</strong>
@@ -203,11 +183,11 @@
                 <td>É criado um identificador único (UID) pelo Firebase Authentication para permitir o funcionamento da conta. Nenhum dado como nome, e-mail ou foto é solicitado nesse modo.</td>
             </tr>
             <tr>
-                <td>Login com Google <span style="color:var(--text-secondary);font-weight:normal;">(Android)</span></td>
+                <td>Login com Google <span style="color:var(--text-2);font-weight:normal;">(Android)</span></td>
                 <td>Nome e foto de perfil associados à sua Conta Google, fornecidos pelo Google no momento do login.</td>
             </tr>
             <tr>
-                <td>Login com Apple <span style="color:var(--text-secondary);font-weight:normal;">(iOS)</span></td>
+                <td>Login com Apple <span style="color:var(--text-2);font-weight:normal;">(iOS)</span></td>
                 <td>Nome e e-mail associados ao seu Apple ID, conforme as permissões que você autorizar durante o login com o "Sign in with Apple".</td>
             </tr>
         </table>
@@ -402,14 +382,14 @@
 </div>
 
 <!-- ==================== ENGLISH ==================== -->
-<div class="lang-content" data-lang="en">
+<div data-lang="en">
     <div class="container">
 
-        <header>
+        <div class="intro">
             <h1>Privacy Policy</h1>
-            <p class="subtitle"><strong>Oráculo FC</strong> — soccer prediction app (Brazilian Championship)<br>
+            <p class="meta"><strong>Oráculo FC</strong> — soccer prediction app (Brazilian Championship)<br>
                 Last updated: July 9, 2026</p>
-        </header>
+        </div>
 
         <p>
             <strong>Insight Mobile Tech</strong> ("we", "us") develops and maintains the <strong>Oráculo FC</strong> app
@@ -433,11 +413,11 @@
                 <td>A unique user identifier generated by Firebase Authentication. No personal data is collected in this mode.</td>
             </tr>
             <tr>
-                <td>Sign in with Google <span style="color:var(--text-secondary);font-weight:normal;">(Android)</span></td>
+                <td>Sign in with Google <span style="color:var(--text-2);font-weight:normal;">(Android)</span></td>
                 <td>The name and profile photo associated with your Google Account, provided by Google at sign-in.</td>
             </tr>
             <tr>
-                <td>Sign in with Apple <span style="color:var(--text-secondary);font-weight:normal;">(iOS)</span></td>
+                <td>Sign in with Apple <span style="color:var(--text-2);font-weight:normal;">(iOS)</span></td>
                 <td>The name and email associated with your Apple ID, according to the permissions you authorize during "Sign in with Apple".</td>
             </tr>
         </table>
@@ -631,14 +611,14 @@
 </div>
 
 <!-- ==================== ESPAÑOL ==================== -->
-<div class="lang-content" data-lang="es">
+<div data-lang="es">
     <div class="container">
 
-        <header>
+        <div class="intro">
             <h1>Política de Privacidad</h1>
-            <p class="subtitle"><strong>Oráculo FC</strong> — app de predicciones de fútbol (Brasileirão)<br>
+            <p class="meta"><strong>Oráculo FC</strong> — app de predicciones de fútbol (Brasileirão)<br>
                 Última actualización: 9 de julio de 2026</p>
-        </header>
+        </div>
 
         <p>
             <strong>Insight Mobile Tech</strong> ("nosotros") desarrolla y mantiene la aplicación <strong>Oráculo FC</strong>
@@ -662,11 +642,11 @@
                 <td>Un identificador único de usuario generado por Firebase Authentication. No se recopila ningún dato personal en este modo.</td>
             </tr>
             <tr>
-                <td>Inicio de sesión con Google <span style="color:var(--text-secondary);font-weight:normal;">(Android)</span></td>
+                <td>Inicio de sesión con Google <span style="color:var(--text-2);font-weight:normal;">(Android)</span></td>
                 <td>El nombre y la foto de perfil asociados a tu Cuenta de Google, proporcionados por Google al iniciar sesión.</td>
             </tr>
             <tr>
-                <td>Inicio de sesión con Apple <span style="color:var(--text-secondary);font-weight:normal;">(iOS)</span></td>
+                <td>Inicio de sesión con Apple <span style="color:var(--text-2);font-weight:normal;">(iOS)</span></td>
                 <td>El nombre y el correo electrónico asociados a tu Apple ID, según los permisos que autorices durante el inicio de sesión con "Sign in with Apple".</td>
             </tr>
         </table>
@@ -859,25 +839,40 @@
 
     </div>
 </div>
+</main>
 
 <script>
-    function setLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(function (el) {
-        el.classList.toggle('active', el.dataset.lang === lang);
-      });
-      document.querySelectorAll('.flag-btn').forEach(function (btn) {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
+  (function () {
+    var KEY = 'oraculofc_privacy_lang';
+    var LANGS = ['pt', 'en', 'es'];
+    function apply(lang) {
       document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
-      try { localStorage.setItem('oraculofc_privacy_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
     }
-
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('oraculofc_privacy_lang'); } catch (e) {}
-      setLang(saved || 'pt');
-    })();
+    // Order: ?lang= in the URL, then the last choice, then 'pt'.
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(LANGS.indexOf(param) >= 0 ? param : (LANGS.indexOf(saved) >= 0 ? saved : 'pt'));
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-set-lang');
+        apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      });
+    });
+  })();
 </script>
-
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>
 </body>
 </html>

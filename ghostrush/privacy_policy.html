@@ -63,12 +63,25 @@
   footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
   [data-lang] { display: none; }
   html[lang="en"] [data-lang="en"], html[lang="pt-BR"] [data-lang="pt"] { display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Ghost <span>Rush</span></div>
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="en">Back</span><span data-lang="pt">Voltar</span></a>
+      <div class="brand">Ghost <span>Rush</span></div>
+    </div>
     <div class="langs" role="group" aria-label="Language / Idioma">
       <button type="button" data-set-lang="en" aria-pressed="true" title="English">
         <!-- United States -->
@@ -297,6 +310,15 @@
       });
     });
   })();
+</script>
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
 </script>
 </body>
 </html>

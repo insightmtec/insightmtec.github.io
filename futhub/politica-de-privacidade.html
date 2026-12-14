@@ -5,47 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fut Hub - Privacy Policy</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;line-height:1.7;max-width:900px;margin:0 auto;padding:20px;color:#333}
-.language-selector{position:relative;display:flex;justify-content:flex-end;margin-bottom:20px}
-.language-button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
-.language-menu{display:none;position:absolute;top:48px;right:0;background:#fff;border:1px solid #ddd;border-radius:8px;min-width:180px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.language-item{padding:12px;cursor:pointer}
-.language-item:hover{background:#f5f5f5}
-h2{border-bottom:1px solid #e5e5e5;padding-bottom:8px;margin-top:30px}
-.contact,.consent{background:#f5f5f5;padding:15px;border-radius:8px;margin-top:10px}
+  :root {
+    --bg: #fffaf0;
+    --surface: #ffffff;
+    --surface-high: #fdefc8;
+    --outline: #f0e2c2;
+    --text: #2a2418;
+    --text-2: #6b604a;
+    --accent: #b45309;
+    --header-bg: rgba(255, 250, 240, .92);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17140d;
+      --surface: #221d12;
+      --surface-high: #3a2f14;
+      --outline: #3a321f;
+      --text: #f7f1e3;
+      --text-2: #c2b594;
+      --accent: #ffc61a;
+      --header-bg: rgba(23, 20, 13, .92);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body > header {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--outline);
+  }
+  .bar {
+    max-width: 760px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .langs { display: flex; gap: 8px; }
+  .langs button {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--text-2);
+    border: 1.5px solid var(--outline);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  }
+  .langs button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--text); background: var(--surface-high);
+  }
+  .langs svg { width: 24px; height: 16px; border-radius: 3px; display: block; }
+  .bar-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--outline); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  }
+  .back:hover { border-color: var(--accent); }
+  .back svg { width: 16px; height: 16px; display: block; }
+  @media (max-width: 420px) { .brand { display: none; } }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .meta { color: var(--text-2); margin: 0 0 24px; }
+  .meta .dot::before { content: " · "; }
+  .summary {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-bottom: 8px;
+  }
+  .summary p { margin: 0; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; letter-spacing: -.01em; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: var(--text); }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { color: var(--text-2); font-size: 14px; margin-top: 40px; }
+  [data-lang] { display: none; }
+  html[lang="pt-BR"] [data-lang="pt"], html[lang="en"] [data-lang="en"], html[lang="es"] [data-lang="es"] { display: block; }
+  .contact, .consent {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 20px; padding: 16px 20px; margin-top: 10px;
+  }
+  .contact p { margin: 0; }
+  .consent h2 { margin-top: 0; }
+  .consent p { margin-bottom: 0; }
 </style>
 </head>
 <body>
-<div class="language-selector">
-<button class="language-button" onclick="toggleMenu()">
-    <img id="flag" src="https://flagcdn.com/w40/br.png" alt="">
-    <span id="langName">Português</span>
-    <span>▼</span>
-</button>
-<div class="language-menu" id="menu">
-    <div class="language-item" onclick="setLang('pt')">
-        <img src="https://flagcdn.com/w40/br.png" alt="Brasil">
-        Português
+<header>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="back" href="../politicas-de-privacidade.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="pt">Voltar</span><span data-lang="en">Back</span><span data-lang="es">Volver</span></a>
+      <div class="brand">Fut <span>Hub</span></div>
     </div>
-
-    <div class="language-item" onclick="setLang('en')">
-        <img src="https://flagcdn.com/w40/us.png" alt="USA">
-        English
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="false" title="Português (Brasil)">
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <rect width="28" height="20" fill="#009C3B"/>
+          <path d="M14 2.2 25.6 10 14 17.8 2.4 10z" fill="#FFDF00"/>
+          <circle cx="14" cy="10" r="4.6" fill="#002776"/>
+          <path d="M9.5 9.1c3-.9 6.3-.6 9 .9" stroke="#fff" stroke-width=".8" fill="none"/>
+        </svg>
+        PT
+      </button>
+      <button type="button" data-set-lang="en" aria-pressed="false" title="English">
+        <svg viewBox="0 0 38 20" aria-hidden="true">
+          <rect width="38" height="20" fill="#B22234"/>
+          <g fill="#fff">
+            <rect y="1.54" width="38" height="1.54"/><rect y="4.62" width="38" height="1.54"/>
+            <rect y="7.69" width="38" height="1.54"/><rect y="10.77" width="38" height="1.54"/>
+            <rect y="13.85" width="38" height="1.54"/><rect y="16.92" width="38" height="1.54"/>
+          </g>
+          <rect width="15.2" height="10.77" fill="#3C3B6E"/>
+          <g fill="#fff">
+            <circle cx="2" cy="1.8" r=".6"/><circle cx="5" cy="1.8" r=".6"/><circle cx="8" cy="1.8" r=".6"/><circle cx="11" cy="1.8" r=".6"/><circle cx="14" cy="1.8" r=".6"/>
+            <circle cx="3.5" cy="3.9" r=".6"/><circle cx="6.5" cy="3.9" r=".6"/><circle cx="9.5" cy="3.9" r=".6"/><circle cx="12.5" cy="3.9" r=".6"/>
+            <circle cx="2" cy="6" r=".6"/><circle cx="5" cy="6" r=".6"/><circle cx="8" cy="6" r=".6"/><circle cx="11" cy="6" r=".6"/><circle cx="14" cy="6" r=".6"/>
+            <circle cx="3.5" cy="8.1" r=".6"/><circle cx="6.5" cy="8.1" r=".6"/><circle cx="9.5" cy="8.1" r=".6"/><circle cx="12.5" cy="8.1" r=".6"/>
+          </g>
+        </svg>
+        EN
+      </button>
+      <button type="button" data-set-lang="es" aria-pressed="false" title="Español">
+        <svg viewBox="0 0 30 20" aria-hidden="true">
+          <rect width="30" height="20" fill="#AA151B"/>
+          <rect y="5" width="30" height="10" fill="#F1BF00"/>
+        </svg>
+        ES
+      </button>
     </div>
+  </div>
+</header>
 
-    <div class="language-item" onclick="setLang('es')">
-        <img src="https://flagcdn.com/w40/es.png" alt="España">
-        Español
-    </div>
-</div>
-</div>
-
-<div id="content"></div>
-
-<script>
-const content={
-pt:`<h1>Política de Privacidade – Fut Hub</h1>
-<p><strong>Última atualização:</strong> 02 de junho de 2026</p>
+<main>
+  <article data-lang="pt">
+<h1>Política de Privacidade – Fut Hub</h1>
+<p class="meta"><strong>Última atualização:</strong> 02 de junho de 2026</p>
 <p>Bem-vindo ao Fut Hub.</p>
 <p>Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos as informações dos usuários do aplicativo Fut Hub ("Aplicativo", "Serviço", "nós" ou "nosso").</p>
 <p>Ao utilizar o Fut Hub, você concorda com as práticas descritas nesta Política de Privacidade.</p>
@@ -72,31 +172,50 @@ pt:`<h1>Política de Privacidade – Fut Hub</h1>
 <h2>9. Privacidade de crianças</h2><p>O Fut Hub não é destinado a crianças menores de 13 anos.</p>
 <h2>10. Alterações nesta Política</h2><p>Podemos atualizar esta Política de Privacidade periodicamente.</p>
 <h2>11. Contato</h2><div class="contact"><p><strong>E-mail:</strong> insightmtec@gmail.com</p></div>
-<div class="consent"><h2>Consentimento</h2><p>Ao utilizar o Fut Hub, você declara que leu, compreendeu e concorda com esta Política de Privacidade.</p></div>`,
-en:`<h1>Privacy Policy – Fut Hub</h1> <p><strong>Last updated:</strong> June 2, 2026</p> <p>Welcome to Fut Hub.</p> <p>This Privacy Policy describes how we collect, use, store, and protect information from users of the Fut Hub application ("Application", "Service", "we", "our", or "us").</p> <p>By using Fut Hub, you agree to the practices described in this Privacy Policy.</p> <h2>1. Information We Collect</h2> <h3>1.1 Information Provided by the User</h3> <ul> <li>Username;</li> <li>Profile picture (when provided);</li> </ul> <h3>1.2 Information Collected Automatically</h3> <ul> <li>Operating system and version;</li> <li>Device language;</li> <li>Performance and crash information (crash reports);</li> <li>Interaction data related to application features.</li> </ul> <h3>1.3 Subscription and Payment Information</h3> <p>If you purchase premium features, payment processing will be carried out by application distribution platforms.</p> <p>We do not store complete credit card information or users' banking details.</p> <h2>2. How We Use Your Information</h2> <ul> <li>Create your profile;</li> <li>Allow participation in rankings, challenges, and competitions;</li> <li>Personalize the user experience;</li> <li>Provide technical support;</li> <li>Improve application features and performance;</li> <li>Detect fraud, abuse, or unauthorized activities;</li> <li>Comply with legal and regulatory obligations.</li> </ul> <h2>3. Information Sharing</h2> <p>We do not sell users' personal data.</p> <ul> <li>Service providers necessary for application operation;</li> <li>Hosting and database services;</li> <li>Analytics and monitoring services;</li> <li>Advertising platforms;</li> <li>Government authorities when required by law.</li> </ul> <h2>4. Third-Party Services</h2> <p>Fut Hub may use third-party services that have their own privacy policies, including:</p> <ul> <li>Firebase;</li> <li>Google AdMob;</li> <li>Google Analytics;</li> </ul> <h2>5. Advertising</h2> <p>The application may display advertisements provided by advertising partners.</p> <h2>6. Storage and Security</h2> <p>We adopt reasonable technical and organizational measures to protect users' information.</p> <h2>7. Data Retention</h2> <ul> <li>Provide application services;</li> <li>Comply with legal obligations;</li> <li>Resolve disputes;</li> <li>Enforce our agreements.</li> </ul> <h2>8. User Rights</h2> <ul> <li>Access your data;</li> <li>Correct inaccurate data;</li> <li>Delete personal data;</li> <li>Data portability;</li> <li>Withdraw consent when applicable.</li> </ul> <h2>9. Children's Privacy</h2> <p>Fut Hub is not intended for children under 13 years of age.</p> <h2>10. Changes to This Policy</h2> <p>We may update this Privacy Policy periodically.</p> <h2>11. Contact</h2> <div class="contact"> <p><strong>Email:</strong> insightmtec@gmail.com</p> </div> <div class="consent"> <h2>Consent</h2> <p>By using Fut Hub, you declare that you have read, understood, and agreed to this Privacy Policy.</p> </div>`,
-es:`<h1>Política de Privacidad – Fut Hub</h1> <p><strong>Última actualización:</strong> 2 de junio de 2026</p> <p>Bienvenido a Fut Hub.</p> <p>Esta Política de Privacidad describe cómo recopilamos, utilizamos, almacenamos y protegemos la información de los usuarios de la aplicación Fut Hub ("Aplicación", "Servicio", "nosotros" o "nuestro").</p> <p>Al utilizar Fut Hub, usted acepta las prácticas descritas en esta Política de Privacidad.</p> <h2>1. Información que recopilamos</h2> <h3>1.1 Información proporcionada por el usuario</h3> <ul> <li>Nombre de usuario;</li> <li>Foto de perfil (cuando se proporcione);</li> </ul> <h3>1.2 Información recopilada automáticamente</h3> <ul> <li>Sistema operativo y versión;</li> <li>Idioma del dispositivo;</li> <li>Información de rendimiento y fallos (informes de errores);</li> <li>Datos de interacción con las funcionalidades de la aplicación.</li> </ul> <h3>1.3 Información sobre suscripciones y pagos</h3> <p>Si adquiere funciones premium, el procesamiento del pago será realizado por las plataformas de distribución de aplicaciones.</p> <p>No almacenamos información completa de tarjetas de crédito ni datos bancarios de los usuarios.</p> <h2>2. Cómo utilizamos su información</h2> <ul> <li>Crear su perfil;</li> <li>Permitir la participación en clasificaciones, desafíos y competiciones;</li> <li>Personalizar la experiencia del usuario;</li> <li>Proporcionar soporte técnico;</li> <li>Mejorar las funcionalidades y el rendimiento de la aplicación;</li> <li>Detectar fraudes, abusos o actividades no autorizadas;</li> <li>Cumplir obligaciones legales y regulatorias.</li> </ul> <h2>3. Compartición de información</h2> <p>No vendemos los datos personales de los usuarios.</p> <ul> <li>Proveedores de servicios necesarios para el funcionamiento de la aplicación;</li> <li>Servicios de alojamiento y bases de datos;</li> <li>Servicios de análisis y monitoreo;</li> <li>Plataformas publicitarias;</li> <li>Autoridades gubernamentales cuando la ley lo exija.</li> </ul> <h2>4. Servicios de terceros</h2> <p>Fut Hub puede utilizar servicios de terceros que cuentan con sus propias políticas de privacidad, incluyendo:</p> <ul> <li>Firebase;</li> <li>Google AdMob;</li> <li>Google Analytics;</li> </ul> <h2>5. Publicidad</h2> <p>La aplicación puede mostrar anuncios proporcionados por socios publicitarios.</p> <h2>6. Almacenamiento y seguridad</h2> <p>Adoptamos medidas técnicas y organizativas razonables para proteger la información de los usuarios.</p> <h2>7. Retención de datos</h2> <ul> <li>Proporcionar los servicios de la aplicación;</li> <li>Cumplir obligaciones legales;</li> <li>Resolver disputas;</li> <li>Hacer cumplir nuestros acuerdos.</li> </ul> <h2>8. Derechos del usuario</h2> <ul> <li>Acceder a sus datos;</li> <li>Corregir datos incorrectos;</li> <li>Eliminar datos personales;</li> <li>Portabilidad de los datos;</li> <li>Retirar el consentimiento cuando corresponda.</li> </ul> <h2>9. Privacidad de los niños</h2> <p>Fut Hub no está destinado a niños menores de 13 años.</p> <h2>10. Cambios en esta Política</h2> <p>Podemos actualizar esta Política de Privacidad periódicamente.</p> <h2>11. Contacto</h2> <div class="contact"> <p><strong>Correo electrónico:</strong> insightmtec@gmail.com</p> </div> <div class="consent"> <h2>Consentimiento</h2> <p>Al utilizar Fut Hub, usted declara que ha leído, comprendido y aceptado esta Política de Privacidad.</p> </div>`
-};
+<div class="consent"><h2>Consentimento</h2><p>Ao utilizar o Fut Hub, você declara que leu, compreendeu e concorda com esta Política de Privacidade.</p></div>
+  </article>
 
-const names = {
-    pt: ["https://flagcdn.com/w40/br.png", "Português"],
-    en: ["https://flagcdn.com/w40/us.png", "English"],
-    es: ["https://flagcdn.com/w40/es.png", "Español"]
-};
-    
-function toggleMenu(){menu.style.display=menu.style.display==='block'?'none':'block';}
-    
-function setLang(lang){
-    localStorage.setItem('lang',lang);
+  <article data-lang="en">
+<h1>Privacy Policy – Fut Hub</h1> <p class="meta"><strong>Last updated:</strong> June 2, 2026</p> <p>Welcome to Fut Hub.</p> <p>This Privacy Policy describes how we collect, use, store, and protect information from users of the Fut Hub application ("Application", "Service", "we", "our", or "us").</p> <p>By using Fut Hub, you agree to the practices described in this Privacy Policy.</p> <h2>1. Information We Collect</h2> <h3>1.1 Information Provided by the User</h3> <ul> <li>Username;</li> <li>Profile picture (when provided);</li> </ul> <h3>1.2 Information Collected Automatically</h3> <ul> <li>Operating system and version;</li> <li>Device language;</li> <li>Performance and crash information (crash reports);</li> <li>Interaction data related to application features.</li> </ul> <h3>1.3 Subscription and Payment Information</h3> <p>If you purchase premium features, payment processing will be carried out by application distribution platforms.</p> <p>We do not store complete credit card information or users' banking details.</p> <h2>2. How We Use Your Information</h2> <ul> <li>Create your profile;</li> <li>Allow participation in rankings, challenges, and competitions;</li> <li>Personalize the user experience;</li> <li>Provide technical support;</li> <li>Improve application features and performance;</li> <li>Detect fraud, abuse, or unauthorized activities;</li> <li>Comply with legal and regulatory obligations.</li> </ul> <h2>3. Information Sharing</h2> <p>We do not sell users' personal data.</p> <ul> <li>Service providers necessary for application operation;</li> <li>Hosting and database services;</li> <li>Analytics and monitoring services;</li> <li>Advertising platforms;</li> <li>Government authorities when required by law.</li> </ul> <h2>4. Third-Party Services</h2> <p>Fut Hub may use third-party services that have their own privacy policies, including:</p> <ul> <li>Firebase;</li> <li>Google AdMob;</li> <li>Google Analytics;</li> </ul> <h2>5. Advertising</h2> <p>The application may display advertisements provided by advertising partners.</p> <h2>6. Storage and Security</h2> <p>We adopt reasonable technical and organizational measures to protect users' information.</p> <h2>7. Data Retention</h2> <ul> <li>Provide application services;</li> <li>Comply with legal obligations;</li> <li>Resolve disputes;</li> <li>Enforce our agreements.</li> </ul> <h2>8. User Rights</h2> <ul> <li>Access your data;</li> <li>Correct inaccurate data;</li> <li>Delete personal data;</li> <li>Data portability;</li> <li>Withdraw consent when applicable.</li> </ul> <h2>9. Children's Privacy</h2> <p>Fut Hub is not intended for children under 13 years of age.</p> <h2>10. Changes to This Policy</h2> <p>We may update this Privacy Policy periodically.</p> <h2>11. Contact</h2> <div class="contact"> <p><strong>Email:</strong> insightmtec@gmail.com</p> </div> <div class="consent"> <h2>Consent</h2> <p>By using Fut Hub, you declare that you have read, understood, and agreed to this Privacy Policy.</p> </div>
+  </article>
 
-    document.getElementById('content').innerHTML = content[lang];
+  <article data-lang="es">
+<h1>Política de Privacidad – Fut Hub</h1> <p class="meta"><strong>Última actualización:</strong> 2 de junio de 2026</p> <p>Bienvenido a Fut Hub.</p> <p>Esta Política de Privacidad describe cómo recopilamos, utilizamos, almacenamos y protegemos la información de los usuarios de la aplicación Fut Hub ("Aplicación", "Servicio", "nosotros" o "nuestro").</p> <p>Al utilizar Fut Hub, usted acepta las prácticas descritas en esta Política de Privacidad.</p> <h2>1. Información que recopilamos</h2> <h3>1.1 Información proporcionada por el usuario</h3> <ul> <li>Nombre de usuario;</li> <li>Foto de perfil (cuando se proporcione);</li> </ul> <h3>1.2 Información recopilada automáticamente</h3> <ul> <li>Sistema operativo y versión;</li> <li>Idioma del dispositivo;</li> <li>Información de rendimiento y fallos (informes de errores);</li> <li>Datos de interacción con las funcionalidades de la aplicación.</li> </ul> <h3>1.3 Información sobre suscripciones y pagos</h3> <p>Si adquiere funciones premium, el procesamiento del pago será realizado por las plataformas de distribución de aplicaciones.</p> <p>No almacenamos información completa de tarjetas de crédito ni datos bancarios de los usuarios.</p> <h2>2. Cómo utilizamos su información</h2> <ul> <li>Crear su perfil;</li> <li>Permitir la participación en clasificaciones, desafíos y competiciones;</li> <li>Personalizar la experiencia del usuario;</li> <li>Proporcionar soporte técnico;</li> <li>Mejorar las funcionalidades y el rendimiento de la aplicación;</li> <li>Detectar fraudes, abusos o actividades no autorizadas;</li> <li>Cumplir obligaciones legales y regulatorias.</li> </ul> <h2>3. Compartición de información</h2> <p>No vendemos los datos personales de los usuarios.</p> <ul> <li>Proveedores de servicios necesarios para el funcionamiento de la aplicación;</li> <li>Servicios de alojamiento y bases de datos;</li> <li>Servicios de análisis y monitoreo;</li> <li>Plataformas publicitarias;</li> <li>Autoridades gubernamentales cuando la ley lo exija.</li> </ul> <h2>4. Servicios de terceros</h2> <p>Fut Hub puede utilizar servicios de terceros que cuentan con sus propias políticas de privacidad, incluyendo:</p> <ul> <li>Firebase;</li> <li>Google AdMob;</li> <li>Google Analytics;</li> </ul> <h2>5. Publicidad</h2> <p>La aplicación puede mostrar anuncios proporcionados por socios publicitarios.</p> <h2>6. Almacenamiento y seguridad</h2> <p>Adoptamos medidas técnicas y organizativas razonables para proteger la información de los usuarios.</p> <h2>7. Retención de datos</h2> <ul> <li>Proporcionar los servicios de la aplicación;</li> <li>Cumplir obligaciones legales;</li> <li>Resolver disputas;</li> <li>Hacer cumplir nuestros acuerdos.</li> </ul> <h2>8. Derechos del usuario</h2> <ul> <li>Acceder a sus datos;</li> <li>Corregir datos incorrectos;</li> <li>Eliminar datos personales;</li> <li>Portabilidad de los datos;</li> <li>Retirar el consentimiento cuando corresponda.</li> </ul> <h2>9. Privacidad de los niños</h2> <p>Fut Hub no está destinado a niños menores de 13 años.</p> <h2>10. Cambios en esta Política</h2> <p>Podemos actualizar esta Política de Privacidad periódicamente.</p> <h2>11. Contacto</h2> <div class="contact"> <p><strong>Correo electrónico:</strong> insightmtec@gmail.com</p> </div> <div class="consent"> <h2>Consentimiento</h2> <p>Al utilizar Fut Hub, usted declara que ha leído, comprendido y aceptado esta Política de Privacidad.</p> </div>
+  </article>
+</main>
 
-    document.getElementById('flag').src = names[lang][0];
-    document.getElementById('langName').textContent = names[lang][1];
-
-    document.getElementById('menu').style.display = 'none';
-}
-    
-setLang(localStorage.getItem('lang')||'pt');
+<script>
+  (function () {
+    var KEY = 'lang';
+    var LANGS = ['pt', 'en', 'es'];
+    function apply(lang) {
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+      });
+    }
+    // Order: ?lang= in the URL, then the last choice, then 'pt'.
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(LANGS.indexOf(param) >= 0 ? param : (LANGS.indexOf(saved) >= 0 ? saved : 'pt'));
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-set-lang');
+        apply(lang);
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      });
+    });
+  })();
+</script>
+<script>
+  // Back: return to the previous page of this site; otherwise go to the policy list.
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
 </script>
 </body>
 </html>
